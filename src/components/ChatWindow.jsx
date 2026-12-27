@@ -90,8 +90,10 @@ export default function ChatWindow({ onClose }) {
         ))}
 
         {loading && (
-          <div className="chat-message assistant">
-            NOVA is thinking...
+          <div className="chat-message assistant nova-typing">
+            <span className="typing-dot"></span>
+            <span className="typing-dot"></span>
+            <span className="typing-dot"></span>
           </div>
         )}
       </div>
