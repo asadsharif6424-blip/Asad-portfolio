@@ -1,7 +1,7 @@
 
 import { useState } from "react";
-import AnimeAvatar from "./AnimeAvatar";
-import ChatWindow from "./ChatWindow";
+import AnimeAvatar from "./AnimeAvatar.jsx";
+import ChatWindow from "./ChatWindow.jsx";
 import "./AICompanion.css";
 
 export default function AICompanion() {
@@ -9,7 +9,6 @@ export default function AICompanion() {
 
   return (
     <div className="ai-companion">
-
       {isOpen && (
         <div className="ai-chat-panel">
           <ChatWindow onClose={() => setIsOpen(false)} />
@@ -17,14 +16,16 @@ export default function AICompanion() {
       )}
 
       <button
+        type="button"
         className="ai-avatar-button"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? "Close AI assistant" : "Open AI assistant"}
+        aria-label={isOpen ? "Close NOVA" : "Open NOVA"}
       >
         <AnimeAvatar />
-        {!isOpen && <span className="ai-tooltip">Chat with ARIA ✨</span>}
+        {!isOpen && (
+          <span className="ai-tooltip">Chat with NOVA ✨</span>
+        )}
       </button>
-
     </div>
   );
 }

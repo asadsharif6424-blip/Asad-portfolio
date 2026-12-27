@@ -6,37 +6,72 @@ export default function ChatWindow({ onClose }) {
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      text: "Hey! I'm your AI assistant. Ask me anything about Asad's portfolio!"
+      text: "Hey! I'm NOVA, Asad's AI companion. What would you like to know?"
     }
   ]);
 
   const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function sendMessage(e) {
+  async function sendMessage(e) {
     e.preventDefault();
-
-    if (!input.trim()) return;
 
     const userMessage = input.trim();
 
-    setMessages((previous) => [
-      ...previous,
-      { role: "user", text: userMessage },
-      {
-        role: "assistant",
-        text: "Thanks for your question! I'm currently in demo mode. My AI connection is coming soon."
-      }
-    ]);
+    if (!userMessage || loading) return;
 
+    const updatedMessages = [
+      ...messages,
+      { role: "user", text: userMessage }
+    ];
+
+    setMessages(updatedMessages);
     setInput("");
+    setLoading(true);
+
+    try {
+      const response = await fetch("http://localhost:3001/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          messages: updatedMessages.map((message) => ({
+            role: message.role,
+            content: message.text
+          }))
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "AI connection failed");
+      }
+
+      setMessages((previous) => [
+        ...previous,
+        { role: "assistant", text: data.reply }
+      ]);
+    } catch (error) {
+      setMessages((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          text: `Sorry! I couldn't connect to my AI brain. ${error.message}`
+        }
+      ]);
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
     <div className="chat-window">
       <header className="chat-header">
         <div>
-          <h3>ARIA AI</h3>
-          <span>● Online · Portfolio Assistant</span>
+          <h3>NOVA AI</h3>
+          <span>● Local AI · Qwen 2.5</span>
         </div>
 
         <button onClick={onClose} aria-label="Close chat">
@@ -53,16 +88,25 @@ export default function ChatWindow({ onClose }) {
             {message.text}
           </div>
         ))}
+
+        {loading && (
+          <div className="chat-message assistant">
+            NOVA is thinking...
+          </div>
+        )}
       </div>
 
       <form className="chat-input" onSubmit={sendMessage}>
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask me anything..."
+          placeholder="Ask NOVA anything..."
+          disabled={loading}
         />
 
-        <button type="submit">↑</button>
+        <button type="submit" disabled={loading || !input.trim()}>
+          {loading ? "..." : "↑"}
+        </button>
       </form>
     </div>
   );

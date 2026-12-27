@@ -193,10 +193,10 @@ function App() {
           </a>
 
           <div className="socials">
-            <a href="https://github.com/" target="_blank" rel="noreferrer">
+            <a href="https://github.com/asadsharif6424-blip" target="_blank" rel="noreferrer">
               GitHub ↗
             </a>
-            <a href="https://linkedin.com/" target="_blank" rel="noreferrer">
+            <a href="https://www.linkedin.com/in/asadsharif6424/" target="_blank" rel="noreferrer">
               LinkedIn ↗
             </a>
           </div>
@@ -208,7 +208,7 @@ function App() {
         <p>Designed & built with curiosity.</p>
         <span>© 2026 ASAD SHARIF</span>
       </footer>
-      <AICompanion />
+       <AICompanion /> 
     </>
   );
 }

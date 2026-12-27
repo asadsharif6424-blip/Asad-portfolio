@@ -1,0 +1,105 @@
+
+.nova {
+  width: 110px;
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  overflow: visible;
+}
+
+.nova svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.nova g,
+.nova ellipse,
+.nova path,
+.nova circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.shadow {
+  animation: shadow 4s ease-in-out infinite;
+}
+
+.head {
+  animation: tilt 7s ease-in-out infinite;
+}
+
+.eyes {
+  animation: blink 4.5s infinite;
+}
+
+.ring {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.nova .arm-r {
+  transform-origin: 20% 10%;
+}
+
+.nova:hover .arm-r {
+  animation: wave .5s ease-in-out infinite alternate;
+}
+
+.think .eyes {
+  animation: look .7s ease-in-out infinite alternate;
+}
+
+.think .ring {
+  animation-duration: .5s;
+}
+
+@keyframes float {
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes shadow {
+  50% {
+    transform: scale(.8);
+    opacity: .5;
+  }
+}
+
+@keyframes tilt {
+  0%, 60%, 100% { transform: rotate(0); }
+  72% { transform: rotate(-5deg); }
+  86% { transform: rotate(4deg); }
+}
+
+@keyframes blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(.1); }
+}
+
+@keyframes pulse {
+  50% { opacity: .35; }
+}
+
+@keyframes look {
+  from { transform: translateX(-14px); }
+  to { transform: translateX(14px); }
+}
+
+@keyframes wave {
+  from { transform: rotate(-95deg); }
+  to { transform: rotate(-135deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nova * {
+    animation: none !important;
+  }
+}
