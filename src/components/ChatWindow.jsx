@@ -2,6 +2,9 @@
 import { useState } from "react";
 import "./ChatWindow.css";
 
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:3001";
+
 export default function ChatWindow({ onClose }) {
   const [messages, setMessages] = useState([
     {
@@ -30,7 +33,7 @@ export default function ChatWindow({ onClose }) {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:3001/api/chat", {
+      const response = await fetch(`${API_URL}/api/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -53,6 +56,7 @@ export default function ChatWindow({ onClose }) {
         ...previous,
         { role: "assistant", text: data.reply }
       ]);
+
     } catch (error) {
       setMessages((previous) => [
         ...previous,
