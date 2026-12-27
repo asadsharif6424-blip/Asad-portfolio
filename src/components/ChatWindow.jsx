@@ -2,8 +2,8 @@
 import { useState } from "react";
 import "./ChatWindow.css";
 
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:3001";
+// NOVA public backend
+const API_URL = "https://desktop-br8hs70.tailfbdabb.ts.net";
 
 export default function ChatWindow({ onClose }) {
   const [messages, setMessages] = useState([
@@ -54,10 +54,15 @@ export default function ChatWindow({ onClose }) {
 
       setMessages((previous) => [
         ...previous,
-        { role: "assistant", text: data.reply }
+        {
+          role: "assistant",
+          text: data.reply
+        }
       ]);
 
     } catch (error) {
+      console.error("NOVA connection error:", error);
+
       setMessages((previous) => [
         ...previous,
         {
@@ -65,6 +70,7 @@ export default function ChatWindow({ onClose }) {
           text: `Sorry! I couldn't connect to my AI brain. ${error.message}`
         }
       ]);
+
     } finally {
       setLoading(false);
     }
@@ -72,18 +78,23 @@ export default function ChatWindow({ onClose }) {
 
   return (
     <div className="chat-window">
+
       <header className="chat-header">
         <div>
           <h3>NOVA AI</h3>
           <span>● Local AI · Qwen 2.5</span>
         </div>
 
-        <button onClick={onClose} aria-label="Close chat">
+        <button
+          onClick={onClose}
+          aria-label="Close chat"
+        >
           ×
         </button>
       </header>
 
       <div className="chat-messages">
+
         {messages.map((message, index) => (
           <div
             key={index}
@@ -100,9 +111,11 @@ export default function ChatWindow({ onClose }) {
             <span className="typing-dot"></span>
           </div>
         )}
+
       </div>
 
       <form className="chat-input" onSubmit={sendMessage}>
+
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -110,10 +123,15 @@ export default function ChatWindow({ onClose }) {
           disabled={loading}
         />
 
-        <button type="submit" disabled={loading || !input.trim()}>
+        <button
+          type="submit"
+          disabled={loading || !input.trim()}
+        >
           {loading ? "..." : "↑"}
         </button>
+
       </form>
+
     </div>
   );
 }
