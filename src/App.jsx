@@ -1,5 +1,7 @@
 
+import { useEffect, useState } from "react";
 import AICompanion from "./components/AICompanion";
+import ContactWidget from "./components/ContactWidget";
 import "./App.css";
 
 const projects = [
@@ -29,7 +31,70 @@ const projects = [
   },
 ];
 
+const headlines = [
+  "Building Intelligent Experiences.",
+  "Exploring Artificial Intelligence.",
+  "Creating Digital Experiences.",
+  "Turning Ideas Into Reality.",
+  "Building The Future With Technology.",
+];
+
 function App() {
+  const [headlineIndex, setHeadlineIndex] = useState(0);
+
+  // CHANGE HEADLINE EVERY 5 SECONDS
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setHeadlineIndex(
+        (current) => (current + 1) % headlines.length
+      );
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // INTERACTIVE CURSOR GLOW
+  useEffect(() => {
+    const handleMouseMove = (event) => {
+      document.body.style.setProperty(
+        "--mouse-x",
+        `${event.clientX}px`
+      );
+
+      document.body.style.setProperty(
+        "--mouse-y",
+        `${event.clientY}px`
+      );
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+    };
+  }, []);
+
+  // ANIMATE SECTIONS WHEN THEY ENTER THE SCREEN
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("section-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    const sections = document.querySelectorAll(".animated-section");
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       {/* NAVIGATION */}
@@ -61,19 +126,23 @@ function App() {
               AI & SOFTWARE ENGINEERING
             </p>
 
-            <h1>
-              Building intelligent,
-              <br />
-              digital experiences.
+            <h1
+              className="hero-animated-title rotating-headline"
+              key={headlineIndex}
+            >
+              {headlines[headlineIndex]}
             </h1>
 
-            <p className="cinematic-description">
+            <p className="cinematic-description hero-subtitle">
               I'm Asad Sharif, an aspiring developer exploring
               artificial intelligence, software engineering
               and modern web technologies.
             </p>
 
-            <a href="#contact" className="cinematic-button">
+            <a
+              href="#contact"
+              className="cinematic-button hero-button-animated"
+            >
               WORK WITH ME ↗
             </a>
 
@@ -92,7 +161,6 @@ function App() {
                 event.currentTarget.style.display = "none";
               }}
             />
-
           </div>
 
           <div className="cinematic-bottom-glow"></div>
@@ -103,7 +171,10 @@ function App() {
         </section>
 
         {/* ABOUT */}
-        <section className="section about" id="about">
+        <section
+          className="section about animated-section"
+          id="about"
+        >
           <div className="section-label">01 / ABOUT ME</div>
 
           <h2>
@@ -129,7 +200,10 @@ function App() {
         </section>
 
         {/* PROJECTS */}
-        <section className="section projects" id="work">
+        <section
+          className="section projects animated-section"
+          id="work"
+        >
           <div className="section-label">02 / SELECTED PROJECTS</div>
 
           <h2>
@@ -164,7 +238,10 @@ function App() {
         </section>
 
         {/* SKILLS */}
-        <section className="section skills" id="skills">
+        <section
+          className="section skills animated-section"
+          id="skills"
+        >
           <div className="section-label">03 / MY TOOLKIT</div>
 
           <h2>
@@ -192,7 +269,10 @@ function App() {
         </section>
 
         {/* CONTACT */}
-        <section className="contact" id="contact">
+        <section
+          className="contact animated-section"
+          id="contact"
+        >
           <div className="section-label">04 / CONTACT</div>
 
           <p className="contact-small">
@@ -245,16 +325,8 @@ function App() {
         <span>© 2026 ASAD SHARIF</span>
       </footer>
 
-      {/* WHATSAPP */}
-      <a
-        href="https://wa.me/923146424378?text=Hi%20Asad!%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
-        className="whatsapp-button"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with me on WhatsApp"
-      >
-        WhatsApp
-      </a>
+      {/* PREMIUM CONTACT WIDGET */}
+      <ContactWidget />
 
       {/* NOVA AI CHATBOT */}
       <AICompanion />

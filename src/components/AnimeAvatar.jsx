@@ -1,11 +1,38 @@
 
-import React from "react";
+import React, { useState } from "react";
 import "./AnimeAvatar.css";
 
-export default function AnimeAvatar({ thinking = false }) {
+export default function AnimeAvatar({
+  thinking = false,
+  talking = false,
+  listening = false,
+  emotion = "happy",
+}) {
+  const [reaction, setReaction] = useState("");
+
+  const currentEmotion = reaction || (
+    thinking ? "thinking" :
+    listening ? "listening" :
+    emotion
+  );
+
+  const handleReaction = () => {
+    const reactions = ["happy", "surprised", "love"];
+    const next = reactions[Math.floor(Math.random() * reactions.length)];
+
+    setReaction(next);
+    window.setTimeout(() => setReaction(""), 1200);
+  };
+
   return (
-    <div className={`nova ${thinking ? "think" : ""}`} aria-label="NOVA AI robot">
-      <svg viewBox="0 0 400 460">
+    <div
+      className={`nova ${thinking ? "think" : ""} ${
+        talking ? "talking" : ""
+      } ${listening ? "listening" : ""} emotion-${currentEmotion}`}
+      aria-label="NOVA AI robot"
+      onClick={handleReaction}
+    >
+      <svg viewBox="0 0 400 460" role="img">
         <defs>
           <radialGradient id="nova-shell" cx=".35" cy=".25" r=".9">
             <stop offset="0" stopColor="#fff" />
@@ -95,7 +122,14 @@ export default function AnimeAvatar({ thinking = false }) {
             <rect x="42" y="135" width="40" height="70" rx="20" fill="#6d5bb5" />
             <rect x="318" y="135" width="40" height="70" rx="20" fill="#6d5bb5" />
 
-            <rect x="60" y="70" width="280" height="200" rx="95" fill="url(#nova-shell)" />
+            <rect
+              x="60"
+              y="70"
+              width="280"
+              height="200"
+              rx="95"
+              fill="url(#nova-shell)"
+            />
 
             <rect
               x="90"
@@ -109,18 +143,30 @@ export default function AnimeAvatar({ thinking = false }) {
             />
 
             <g className="eyes" fill="#7df9ff" filter="url(#nova-glow)">
-              <rect x="135" y="143" width="34" height="46" rx="17" />
-              <rect x="231" y="143" width="34" height="46" rx="17" />
+              <rect className="eye eye-left" x="135" y="143" width="34" height="46" rx="17" />
+              <rect className="eye eye-right" x="231" y="143" width="34" height="46" rx="17" />
             </g>
 
-            <path
-              d="M178 204q22 20 44 0"
-              fill="none"
-              stroke="#7df9ff"
-              strokeWidth="6"
-              strokeLinecap="round"
-              filter="url(#nova-glow)"
-            />
+            <g className="mouth">
+              <path
+                className="mouth-smile"
+                d="M178 204q22 20 44 0"
+                fill="none"
+                stroke="#7df9ff"
+                strokeWidth="6"
+                strokeLinecap="round"
+                filter="url(#nova-glow)"
+              />
+              <ellipse
+                className="mouth-open"
+                cx="200"
+                cy="205"
+                rx="13"
+                ry="4"
+                fill="#7df9ff"
+                filter="url(#nova-glow)"
+              />
+            </g>
 
             <path
               d="M115 140q15-22 55-22"
@@ -138,11 +184,14 @@ export default function AnimeAvatar({ thinking = false }) {
               ry="11"
               fill="#fff"
               opacity=".8"
-              transform="rotate(-14)"
+              transform="rotate(-14 145 90)"
             />
           </g>
         </g>
       </svg>
+
+      {thinking && <span className="nova-status">Thinking...</span>}
+      {listening && <span className="nova-status">Listening...</span>}
     </div>
   );
 }

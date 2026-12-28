@@ -82,7 +82,7 @@ export default function ChatWindow({ onClose }) {
       <header className="chat-header">
         <div>
           <h3>NOVA AI</h3>
-          <span>● Local AI · Qwen 2.5</span>
+          <span>●Your Personal Intelligent Assistant</span>
         </div>
 
         <button

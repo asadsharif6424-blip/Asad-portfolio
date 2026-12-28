@@ -1,125 +1,204 @@
 
 .nova {
-  width: 110px;
-  height: 125px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
   cursor: pointer;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  overflow: visible;
+  transform-origin: center;
+  animation: nova-breathe 3s ease-in-out infinite;
+  transition: filter 0.3s ease;
 }
 
 .nova svg {
+  display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
 
-.nova g,
-.nova ellipse,
-.nova path,
-.nova circle {
+.nova:hover {
+  filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.55));
+}
+
+.nova .float {
+  transform-origin: center;
+  animation: nova-float 3s ease-in-out infinite;
+}
+
+.nova .head {
+  transform-origin: 200px 240px;
+  animation: nova-head 4s ease-in-out infinite;
+}
+
+.nova .shadow {
+  transform-origin: center;
+  animation: nova-shadow 3s ease-in-out infinite;
+}
+
+/* Automatic blinking */
+.nova .eyes {
+  transform-origin: center;
+  animation: nova-blink 4.5s infinite;
+}
+
+.nova .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: all 0.25s ease;
+}
+
+/* Talking mouth */
+.nova .mouth-open {
+  opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
 }
 
-.float {
-  animation: float 4s ease-in-out infinite;
+.nova.talking .mouth-smile {
+  opacity: 0;
 }
 
-.shadow {
-  animation: shadow 4s ease-in-out infinite;
+.nova.talking .mouth-open {
+  opacity: 1;
+  animation: nova-mouth-talk 0.28s ease-in-out infinite alternate;
 }
 
-.head {
-  animation: tilt 7s ease-in-out infinite;
+/* Thinking */
+.nova.think .head {
+  animation: nova-think 1.5s ease-in-out infinite;
 }
 
-.eyes {
-  animation: blink 4.5s infinite;
+.nova.think .eyes {
+  animation: nova-think-eyes 1.2s ease-in-out infinite;
 }
 
-.ring {
-  animation: pulse 2s ease-in-out infinite;
+/* Listening */
+.nova.listening .ring {
+  animation: nova-listen-glow 1s ease-in-out infinite alternate;
 }
 
-.nova .arm-r {
-  transform-origin: 20% 10%;
+.nova.listening .head {
+  animation: nova-listen 1.5s ease-in-out infinite;
 }
 
-.nova:hover .arm-r {
-  animation: wave .5s ease-in-out infinite alternate;
+/* Happy emotion */
+.nova.emotion-happy .mouth-smile {
+  stroke-width: 7;
 }
 
-.think .eyes {
-  animation: look .7s ease-in-out infinite alternate;
+.nova.emotion-happy .head {
+  animation: nova-happy 2s ease-in-out infinite;
 }
 
-.think .ring {
-  animation-duration: .5s;
+/* Surprised emotion */
+.nova.emotion-surprised .eye {
+  transform: scale(1.2);
 }
 
-@keyframes float {
-  50% { transform: translateY(-16px); }
+.nova.emotion-surprised .mouth-smile {
+  opacity: 0;
 }
 
-@keyframes shadow {
-  50% {
-    transform: scale(.8);
-    opacity: .5;
-  }
+.nova.emotion-surprised .mouth-open {
+  opacity: 1;
+  transform: scaleY(2.5);
 }
 
-@keyframes tilt {
-  0%, 60%, 100% { transform: rotate(0); }
-  72% { transform: rotate(-5deg); }
-  86% { transform: rotate(4deg); }
+/* Love emotion */
+.nova.emotion-love .eye {
+  fill: #ff78c8;
+  transform: scale(1.15);
 }
 
-@keyframes blink {
-  0%, 93%, 100% { transform: scaleY(1); }
-  96% { transform: scaleY(.1); }
+.nova.emotion-love .mouth-smile {
+  stroke: #ff78c8;
 }
 
-@keyframes pulse {
-  50% { opacity: .35; }
+/* Thinking and listening labels */
+.nova-status {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: #c4a5ff;
+  background: rgba(15, 10, 30, 0.9);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  animation: nova-status 1s ease-in-out infinite alternate;
 }
 
-@keyframes look {
-  from { transform: translateX(-14px); }
-  to { transform: translateX(14px); }
+@keyframes nova-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
 }
 
-@keyframes wave {
-  from { transform: rotate(-95deg); }
-  to { transform: rotate(-135deg); }
+@keyframes nova-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes nova-head {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(1.5deg); }
+  75% { transform: rotate(-1.5deg); }
+}
+
+@keyframes nova-shadow {
+  0%, 100% { transform: scaleX(1); opacity: .35; }
+  50% { transform: scaleX(.8); opacity: .18; }
+}
+
+@keyframes nova-blink {
+  0%, 43%, 47%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(.08); }
+  85%, 87% { transform: scaleY(1); }
+  86% { transform: scaleY(.08); }
+}
+
+@keyframes nova-mouth-talk {
+  from { transform: scaleY(.5); }
+  to { transform: scaleY(2.1); }
+}
+
+@keyframes nova-think {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-7deg); }
+}
+
+@keyframes nova-think-eyes {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes nova-listen {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@keyframes nova-listen-glow {
+  from { filter: drop-shadow(0 0 3px #a78bfa); }
+  to { filter: drop-shadow(0 0 15px #a78bfa); }
+}
+
+@keyframes nova-happy {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes nova-status {
+  from { opacity: .65; }
+  to { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nova * {
+  .nova,
+  .nova *,
+  .nova::before {
     animation: none !important;
-  }
-}
-/* NOVA floating animation */
-.ai-avatar-button {
-  animation: novaFloat 3s ease-in-out infinite;
-  transition: transform 0.3s ease, filter 0.3s ease;
-}
-
-.ai-avatar-button:hover {
-  transform: scale(1.12);
-  filter: drop-shadow(0 0 18px rgba(155, 90, 255, 0.8));
-}
-
-@keyframes novaFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-12px);
+    transition: none !important;
   }
 }

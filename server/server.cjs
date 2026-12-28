@@ -9,13 +9,26 @@ const allowedOrigins = [
   "https://asad-portfolio-umber.vercel.app"
 ];
 
-app.use(cors({
-  origin: allowedOrigins
-}));
+const corsOptions = {
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    console.log("Blocked CORS origin:", origin);
+    return callback(null, false);
+  },
+  methods: ["GET", "POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type"],
+  optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
 
 app.use(express.json({ limit: "20kb" }));
 
-// Basic rate limit: maximum 10 requests per IP per minute.
+// Rate limit: 10 requests per minute per IP
 const requestCounts = new Map();
 
 app.use("/api/chat", (req, res, next) => {
@@ -30,7 +43,7 @@ app.use("/api/chat", (req, res, next) => {
     record = { start: now, count: 0 };
   }
 
-  record.count += 1;
+  record.count++;
   requestCounts.set(ip, record);
 
   if (record.count > maxRequests) {
@@ -42,11 +55,16 @@ app.use("/api/chat", (req, res, next) => {
   next();
 });
 
+// NOVA AI endpoint
 app.post("/api/chat", async (req, res) => {
   try {
     const { messages } = req.body;
 
-    if (!Array.isArray(messages) || messages.length === 0 || messages.length > 20) {
+    if (
+      !Array.isArray(messages) ||
+      messages.length === 0 ||
+      messages.length > 20
+    ) {
       return res.status(400).json({
         error: "Please send between 1 and 20 messages."
       });
@@ -65,6 +83,19 @@ app.post("/api/chat", async (req, res) => {
       });
     }
 
+    // Fixed creator identity response
+    const lastUserMessage =
+      [...messages].reverse().find(m => m.role === "user")?.content || "";
+
+    if (
+      /\b(who created you|who made you|who built you|who developed you|who is your creator|who's your creator|who is your developer)\b/i.test(lastUserMessage)
+    ) {
+      return res.json({
+        reply: "I'm NOVA, a personal AI assistant created and configured for this portfolio by Asad Sharif. I'm here to help visitors with AI, programming, technology, and Asad's projects."
+      });
+    }
+
+    // Connect to local Qwen 3B
     const response = await fetch(
       "http://127.0.0.1:11434/api/chat",
       {
@@ -73,17 +104,22 @@ app.post("/api/chat", async (req, res) => {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          model: "qwen2.5-coder:7b",
+          model: "qwen2.5:3b",
           stream: false,
           messages: [
             {
               role: "system",
-              content: `You are NOVA, a friendly, intelligent AI companion
-for Asad Sharif's personal portfolio website.
+              content: `You are NOVA, the personal AI assistant on Asad Sharif's portfolio website.
 
-Be helpful, friendly, conversational and concise.
-Answer questions about Asad's portfolio when relevant.
-You can also help with programming, AI and technology.
+Your creator and portfolio owner is Asad Sharif.
+
+If asked who created you, explain that you were created and configured for this portfolio by Asad Sharif.
+
+Never claim that Anthropic, OpenAI, Google, or another company created you.
+
+Help visitors with Asad's portfolio, AI, programming, software engineering, and technology.
+
+Be friendly, confident, helpful, and concise.
 Never invent personal information about Asad.`
             },
             ...messages

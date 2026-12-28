@@ -65,14 +65,8 @@ a {
   align-items: center;
   justify-content: space-between;
   z-index: 100;
-
-  background: linear-gradient(
-    to bottom,
-    rgba(5, 4, 10, 0.88),
-    transparent
-  );
-
-  border-bottom: 1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(to bottom, rgba(5,4,10,.88), transparent);
+  border-bottom: 1px solid rgba(255,255,255,.04);
 }
 
 .logo {
@@ -95,7 +89,7 @@ a {
 
 .nav-links a,
 .socials a {
-  transition: color 0.25s ease;
+  transition: color .25s ease;
 }
 
 .nav-links a:hover,
@@ -105,13 +99,13 @@ a {
 
 .nav-button {
   padding: 12px 20px;
-  border: 1px solid rgba(233, 207, 145, 0.5);
+  border: 1px solid rgba(233,207,145,.5);
   border-radius: 30px;
   color: var(--gold);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1px;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .nav-button:hover {
@@ -120,7 +114,7 @@ a {
 }
 
 /* =========================================
-   CINEMATIC HERO SECTION
+   CINEMATIC HERO
 ========================================= */
 
 .cinematic-hero {
@@ -136,28 +130,15 @@ a {
   background: #05040a;
 }
 
-/* Ambient background */
-
 .cinematic-background {
   position: absolute;
   inset: 0;
   z-index: -3;
-
   background:
-    radial-gradient(
-      ellipse at 80% 35%,
-      rgba(100, 40, 130, 0.24),
-      transparent 45%
-    ),
-    radial-gradient(
-      ellipse at 10% 80%,
-      rgba(75, 25, 120, 0.18),
-      transparent 45%
-    ),
+    radial-gradient(ellipse at 80% 35%, rgba(100,40,130,.24), transparent 45%),
+    radial-gradient(ellipse at 10% 80%, rgba(75,25,120,.18), transparent 45%),
     #05040a;
 }
-
-/* Portrait background blending */
 
 .cinematic-portrait {
   position: absolute;
@@ -177,30 +158,10 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center 25%;
-
-  filter:
-    brightness(0.72)
-    contrast(1.12)
-    saturate(0.85);
-
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0,0,0,0.35) 18%,
-    black 45%,
-    black 100%
-  );
-
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0,0,0,0.35) 18%,
-    black 45%,
-    black 100%
-  );
+  filter: brightness(.72) contrast(1.12) saturate(.85);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 18%, black 45%, black 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 18%, black 45%, black 100%);
 }
-
-/* Fallback if portrait is missing */
 
 .cinematic-portrait-fallback {
   position: absolute;
@@ -211,18 +172,13 @@ a {
   align-items: center;
   justify-content: center;
   color: var(--gold);
-  background:
-    radial-gradient(
-      circle at center,
-      rgba(90, 45, 120, 0.35),
-      transparent 60%
-    );
+  background: radial-gradient(circle at center, rgba(90,45,120,.35), transparent 60%);
 }
 
 .cinematic-portrait-fallback span {
   font-size: 100px;
   font-weight: 800;
-  opacity: 0.6;
+  opacity: .6;
 }
 
 .cinematic-portrait-fallback p {
@@ -230,24 +186,19 @@ a {
   letter-spacing: 3px;
 }
 
-/* Dark cinematic overlay */
-
 .cinematic-overlay {
   position: absolute;
   inset: 0;
   z-index: -1;
-
   background: linear-gradient(
     90deg,
     #05040a 0%,
-    rgba(5, 4, 10, 0.97) 26%,
-    rgba(5, 4, 10, 0.78) 43%,
-    rgba(5, 4, 10, 0.24) 72%,
-    rgba(5, 4, 10, 0.35) 100%
+    rgba(5,4,10,.97) 26%,
+    rgba(5,4,10,.78) 43%,
+    rgba(5,4,10,.24) 72%,
+    rgba(5,4,10,.35) 100%
   );
 }
-
-/* Hero content */
 
 .cinematic-content {
   position: relative;
@@ -255,7 +206,6 @@ a {
   width: 58%;
   max-width: 760px;
   padding: 110px 0 100px 5.7%;
-  animation: cinematicEnter 1s ease both;
 }
 
 .cinematic-eyebrow {
@@ -268,7 +218,7 @@ a {
 
 .cinematic-content h1 {
   color: #fff;
-  font-size: clamp(45px, 5.2vw, 76px);
+  font-size: clamp(45px,5.2vw,76px);
   line-height: 1.08;
   font-weight: 800;
   letter-spacing: -2.8px;
@@ -284,8 +234,6 @@ a {
   margin-bottom: 39px;
 }
 
-/* Gold button */
-
 .cinematic-button {
   display: inline-flex;
   align-items: center;
@@ -293,24 +241,19 @@ a {
   min-height: 47px;
   padding: 0 27px;
   border-radius: 50px;
-
   background: var(--gold-light);
   color: #17120a;
-
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.8px;
-
-  transition: all 0.3s ease;
+  letter-spacing: .8px;
+  transition: all .3s ease;
 }
 
 .cinematic-button:hover {
   background: #fff;
   transform: translateY(-4px);
-  box-shadow: 0 12px 35px rgba(233, 207, 145, 0.2);
+  box-shadow: 0 12px 35px rgba(233,207,145,.2);
 }
-
-/* Hero metadata */
 
 .cinematic-meta {
   display: flex;
@@ -331,7 +274,7 @@ a {
   color: #aaa3b2;
   font-size: 9px;
   letter-spacing: 2px;
-  transition: color 0.3s;
+  transition: color .3s;
 }
 
 .cinematic-scroll:hover {
@@ -344,19 +287,75 @@ a {
   left: 25%;
   width: 600px;
   height: 250px;
-  background: rgba(105, 35, 160, 0.18);
+  background: rgba(105,35,160,.18);
   filter: blur(110px);
   pointer-events: none;
 }
 
-/* Entrance animation */
+/* =========================================
+   PREMIUM HERO ANIMATIONS
+========================================= */
 
-@keyframes cinematicEnter {
+.cinematic-content {
+  animation: heroContentReveal 1.1s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes heroContentReveal {
   from {
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(18px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
+.cinematic-eyebrow {
+  animation: fadeUp .9s ease .15s both;
+}
+
+.hero-animated-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-animated-title span {
+  display: block;
+  opacity: 0;
+  transform: translateY(22px);
+  animation: fadeUp .95s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+.hero-animated-title span:nth-child(1) {
+  animation-delay: .3s;
+}
+
+.hero-animated-title span:nth-child(2) {
+  animation-delay: .5s;
+}
+
+.hero-subtitle {
+  animation: fadeUp .9s ease .7s both;
+}
+
+.hero-button-animated {
+  animation: fadeUp .9s ease .9s both;
+}
+
+.cinematic-meta {
+  animation: fadeUp .9s ease 1.1s both;
+}
+
+.cinematic-scroll {
+  animation: fadeUp .9s ease 1.2s both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
   to {
     opacity: 1;
     transform: translateY(0);
@@ -364,7 +363,7 @@ a {
 }
 
 /* =========================================
-   SECTION COMMON STYLES
+   SECTIONS
 ========================================= */
 
 .section {
@@ -381,7 +380,7 @@ a {
 }
 
 .section h2 {
-  font-size: clamp(40px, 5vw, 62px);
+  font-size: clamp(40px,5vw,62px);
   font-weight: 700;
   line-height: 1.2;
   margin-top: 23px;
@@ -394,16 +393,29 @@ a {
 }
 
 /* =========================================
+   SCROLL REVEAL
+========================================= */
+
+.animated-section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity .9s ease,
+    transform .9s cubic-bezier(.22,1,.36,1);
+}
+
+.animated-section.section-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
    ABOUT
 ========================================= */
 
 .about {
   background:
-    radial-gradient(
-      ellipse at 90% 50%,
-      rgba(93, 48, 117, 0.12),
-      transparent 50%
-    ),
+    radial-gradient(ellipse at 90% 50%, rgba(93,48,117,.12), transparent 50%),
     #0b0911;
 }
 
@@ -443,7 +455,7 @@ a {
   gap: 23px;
   padding: 32px 12px;
   border-top: 1px solid var(--border);
-  transition: border-color 0.3s, transform 0.3s;
+  transition: border-color .3s, transform .3s;
 }
 
 .project:last-child {
@@ -451,7 +463,7 @@ a {
 }
 
 .project:hover {
-  border-color: rgba(233, 207, 145, 0.5);
+  border-color: rgba(233,207,145,.5);
   transform: translateX(5px);
 }
 
@@ -486,29 +498,48 @@ a {
   font-size: 23px;
 }
 
+/* Staggered project reveal */
+
+.project {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.section-visible .project {
+  animation: fadeUp .75s ease forwards;
+}
+
+.section-visible .project:nth-child(1) {
+  animation-delay: .12s;
+}
+
+.section-visible .project:nth-child(2) {
+  animation-delay: .25s;
+}
+
+.section-visible .project:nth-child(3) {
+  animation-delay: .38s;
+}
+
 /* =========================================
    SKILLS
 ========================================= */
 
 .skills {
   background:
-    radial-gradient(
-      ellipse at 15% 50%,
-      rgba(95, 45, 125, 0.12),
-      transparent 50%
-    ),
+    radial-gradient(ellipse at 15% 50%, rgba(95,45,125,.12), transparent 50%),
     #0b0911;
 }
 
 .skill-grid {
   margin-top: 55px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4,1fr);
   gap: 12px;
 }
 
 .skill {
-  background: rgba(255,255,255,0.035);
+  background: rgba(255,255,255,.035);
   border: 1px solid var(--border);
   min-height: 75px;
   padding: 18px 13px;
@@ -516,12 +547,12 @@ a {
   align-items: center;
   gap: 10px;
   font-size: 12px;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .skill:hover {
-  border-color: rgba(233, 207, 145, 0.55);
-  background: rgba(233, 207, 145, 0.06);
+  border-color: rgba(233,207,145,.55);
+  background: rgba(233,207,145,.06);
   transform: translateY(-4px);
 }
 
@@ -535,6 +566,26 @@ a {
   color: var(--muted);
 }
 
+/* Staggered skill reveal */
+
+.skill {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.section-visible .skill {
+  animation: fadeUp .65s ease forwards;
+}
+
+.section-visible .skill:nth-child(1) { animation-delay: .08s; }
+.section-visible .skill:nth-child(2) { animation-delay: .15s; }
+.section-visible .skill:nth-child(3) { animation-delay: .22s; }
+.section-visible .skill:nth-child(4) { animation-delay: .29s; }
+.section-visible .skill:nth-child(5) { animation-delay: .36s; }
+.section-visible .skill:nth-child(6) { animation-delay: .43s; }
+.section-visible .skill:nth-child(7) { animation-delay: .50s; }
+.section-visible .skill:nth-child(8) { animation-delay: .57s; }
+
 /* =========================================
    CONTACT
 ========================================= */
@@ -542,13 +593,8 @@ a {
 .contact {
   padding: 125px 10%;
   text-align: center;
-
   background:
-    radial-gradient(
-      ellipse at center,
-      rgba(82, 42, 112, 0.27),
-      transparent 65%
-    ),
+    radial-gradient(ellipse at center, rgba(82,42,112,.27), transparent 65%),
     #07060b;
 }
 
@@ -561,7 +607,7 @@ a {
 }
 
 .contact h2 {
-  font-size: clamp(43px, 6vw, 76px);
+  font-size: clamp(43px,6vw,76px);
   font-weight: 700;
   margin: 20px 0;
   letter-spacing: -2px;
@@ -584,8 +630,8 @@ a {
   color: #17120a;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.8px;
-  transition: 0.3s;
+  letter-spacing: .8px;
+  transition: .3s;
 }
 
 .primary-button:hover {
@@ -619,7 +665,7 @@ footer {
 }
 
 /* =========================================
-   WHATSAPP BUTTON
+   WHATSAPP
 ========================================= */
 
 .whatsapp-button {
@@ -627,41 +673,34 @@ footer {
   left: 25px;
   bottom: 25px;
   z-index: 9998;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   padding: 15px 23px;
   border-radius: 50px;
-
-  color: #ffffff;
+  color: #fff;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
-
-  background: rgba(37, 211, 102, 0.16);
-  border: 1px solid rgba(37, 211, 102, 0.55);
-
+  background: rgba(37,211,102,.16);
+  border: 1px solid rgba(37,211,102,.55);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-
-  box-shadow: 0 0 25px rgba(37, 211, 102, 0.16);
-  transition: all 0.3s ease;
+  box-shadow: 0 0 25px rgba(37,211,102,.16);
+  transition: all .3s ease;
 }
 
 .whatsapp-button:hover {
   transform: translateY(-5px);
-  background: rgba(37, 211, 102, 0.3);
-  box-shadow: 0 0 30px rgba(37, 211, 102, 0.35);
+  background: rgba(37,211,102,.3);
+  box-shadow: 0 0 30px rgba(37,211,102,.35);
 }
 
 /* =========================================
-   TABLET RESPONSIVENESS
+   TABLET
 ========================================= */
 
 @media (max-width: 850px) {
-
   .cinematic-hero {
     min-height: 760px;
   }
@@ -676,16 +715,15 @@ footer {
   }
 
   .skill-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2,1fr);
   }
 }
 
 /* =========================================
-   MOBILE RESPONSIVENESS
+   MOBILE
 ========================================= */
 
 @media (max-width: 600px) {
-
   .navbar {
     height: 70px;
     padding: 0 7%;
@@ -719,7 +757,7 @@ footer {
   }
 
   .cinematic-content h1 {
-    font-size: clamp(39px, 10vw, 51px);
+    font-size: clamp(39px,10vw,51px);
     letter-spacing: -1.8px;
     line-height: 1.12;
   }
@@ -745,27 +783,17 @@ footer {
 
   .cinematic-portrait img {
     object-position: center top;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      black 28%,
-      black 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      black 28%,
-      black 100%
-    );
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 100%);
   }
 
   .cinematic-overlay {
     background: linear-gradient(
       to bottom,
       #05040a 0%,
-      rgba(5,4,10,0.98) 37%,
-      rgba(5,4,10,0.45) 70%,
-      rgba(5,4,10,0.1) 100%
+      rgba(5,4,10,.98) 37%,
+      rgba(5,4,10,.45) 70%,
+      rgba(5,4,10,.1) 100%
     );
   }
 
@@ -832,5 +860,153 @@ footer {
     bottom: 18px;
     padding: 12px 17px;
     font-size: 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .animated-section,
+  .project,
+  .skill,
+  .hero-animated-title span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+/* =================================
+   PREMIUM ROTATING HEADLINE
+================================= */
+
+.rotating-headline {
+  animation: headlineFade 0.8s ease both;
+  min-height: 2.2em;
+}
+
+@keyframes headlineFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* =================================
+   INTERACTIVE PROJECT CARDS
+================================= */
+
+.project {
+  position: relative;
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.project:hover {
+  transform: translateY(-6px);
+  border-color: rgba(169, 112, 255, 0.5);
+  background: rgba(169, 112, 255, 0.055);
+  box-shadow: 0 15px 40px rgba(100, 50, 180, 0.12);
+}
+
+.project-arrow {
+  transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.project:hover .project-arrow {
+  transform: translate(5px, -5px);
+  color: #c39aff;
+}
+
+/* =================================
+   INTERACTIVE PURPLE CURSOR GLOW
+================================= */
+
+body::before {
+  content: "";
+  position: fixed;
+  left: var(--mouse-x, -500px);
+  top: var(--mouse-y, -500px);
+  width: 280px;
+  height: 280px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(145, 75, 255, 0.12),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 999;
+  transition: opacity 0.3s ease;
+}
+
+@media (hover: none) {
+  body::before {
+    display: none;
+  }
+}
+
+/* =================================
+   PREMIUM HOVER TRANSITIONS
+================================= */
+
+.skill {
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.skill:hover {
+  transform: translateY(-4px);
+  border-color: rgba(169, 112, 255, 0.5);
+  background: rgba(169, 112, 255, 0.06);
+}
+
+.cinematic-button,
+.primary-button,
+.nav-button {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.cinematic-button:hover,
+.primary-button:hover,
+.nav-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(190, 150, 70, 0.2);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .rotating-headline,
+  .project,
+  .project-arrow,
+  .skill {
+    animation: none;
+    transition: none;
   }
 }
